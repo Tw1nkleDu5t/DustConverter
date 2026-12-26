@@ -4,6 +4,8 @@
 
 **零权限、不联网、不上传任何文件**——所有解析、解密、标签写入都在设备本机完成。
 
+> **法律提示**：仅限个人合法持有文件的格式还原与备份兼容，与任何音乐平台无关联、无授权。使用前请阅读 [免责声明](DISCLAIMER.md)。
+
 - 包名：`com.stardust.musicconverter`
 - 版本：0.8.12（versionCode 6）
 - 兼容：Android 8.0+（minSdk 26 / targetSdk 29）
@@ -63,8 +65,10 @@ java -cp out/verify com.stardust.musicconverter.VerifyTagRobust
 
 应用不申请网络权限，不含任何统计、上报或第三方 SDK；所有音频与元数据仅在本机处理，输出写入用户通过系统文件选择器授权的目录。
 
+## 免责声明
+
+本工具仅供**个人合法持有文件的格式还原与备份兼容**，不联网、不绕过任何在线鉴权或付费限制，与任何音乐平台无关联、无授权。音频版权归原权利人所有，使用者须自行确保合法权利并遵守当地法律与平台条款；软件按「原样」提供，使用前请备份重要文件。详见 [DISCLAIMER.md](DISCLAIMER.md)。
+
 ## 许可证
 
 [MIT](LICENSE)
-# DustConverter
-尘转音：纯本地离线 Android 加密音频还原工具，支持 NCM / KWM / XM / MG3D / UC / TM 等格式，零权限、不联网、自动整理标签与封面。

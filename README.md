@@ -35,7 +35,7 @@
 
 ## 构建
 
-需要 JDK 8+、Android SDK（platform `android-35`、build-tools `36.0.0`），在 **Windows Git Bash** 中运行：
+需要 JDK 8+、Android SDK（推荐 platform `android-35`、build-tools `36.0.0`，脚本会自动回退到本机已安装的最高版本），在 **Windows Git Bash** 中运行：
 
 ```bash
 export ANDROID_HOME=/c/Users/<you>/AppData/Local/Android/Sdk   # 或设置 ANDROID_SDK_ROOT
@@ -67,7 +67,9 @@ java -cp out/verify com.stardust.musicconverter.VerifyTagRobust
 
 ## 免责声明
 
-本工具仅供**个人合法持有文件的格式还原与备份兼容**，不联网、不绕过任何在线鉴权或付费限制，与任何音乐平台无关联、无授权。音频版权归原权利人所有，使用者须自行确保合法权利并遵守当地法律与平台条款；软件按「原样」提供，使用前请备份重要文件。详见 [DISCLAIMER.md](DISCLAIMER.md)。
+本工具仅供**个人合法持有文件的格式还原与备份兼容**，不联网、不绕过任何在线鉴权或付费限制，与任何音乐平台无关联、无授权。音频版权归原权利人所有，使用者须自行确保合法权利并遵守当地法律与平台条款；软件按「原样」提供，使用前请备份重要文件。
+
+详见 [DISCLAIMER.md](DISCLAIMER.md)；应用内「设置 → 关于 → 查看完整免责声明」同样提供完整文本。
 
 ## 许可证
 

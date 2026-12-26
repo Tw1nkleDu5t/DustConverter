@@ -1396,6 +1396,25 @@ public class MainActivity extends Activity {
         dialog.show();
     }
 
+    /** In-app legal notice, mirroring DISCLAIMER.md in the repository. */
+    private void showDisclaimer() {
+        LinearLayout body = vbox(this);
+        sheetSection(body, "使用范围与合法用途",
+                "仅限个人已合法持有、已获访问权限的音频文件做格式还原与个人备份兼容。"
+                + "不提供获取未授权内容的手段，不连接任何音乐平台服务器，不绕过在线鉴权、付费墙或账号限制。"
+                + "使用者须遵守所在司法辖区的法律与对应平台服务条款。");
+        sheetSection(body, "版权与商标",
+                "音频与元数据版权归原权利人所有。本应用与网易云音乐、酷我、酷狗、咪咕、虾米、天天等平台"
+                + "无关联、无合作、无背书、无授权；相关名称仅用于说明可识别的文件格式。");
+        sheetSection(body, "无担保与风险自担",
+                "本软件按「原样」提供，不保证对所有文件或未来版本格式均有效，不保证转换结果完全准确。"
+                + "转换、重命名与清理源文件可能带来数据变化，使用前请自行备份重要文件。");
+        sheetSection(body, "责任限制",
+                "在法律允许的最大范围内，作者与贡献者不对任何直接或间接损失、数据丢失、设备损坏或"
+                + "第三方权利主张承担责任。本声明不构成法律意见。");
+        showSheet("免责声明", "尘转音 0.8.12 · 仅限个人合法使用", body, act("知道了", null));
+    }
+
     /** A home-style card container used to group settings controls. */
     private LinearLayout settingsCard() {
         LinearLayout c = vbox(this);
@@ -1758,6 +1777,13 @@ public class MainActivity extends Activity {
         about.setTextColor(C_MUTED);
         about.setPadding(dp(2), dp(2), dp(2), dp(4));
         box.addView(about);
+
+        Button disclaimerBtn = sheetSecondary("查看完整免责声明", true, new View.OnClickListener() {
+            @Override public void onClick(View v) { showDisclaimer(); }
+        });
+        disclaimerBtn.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(44)));
+        box.addView(disclaimerBtn);
 
         settingsDialog = dlg().setView(sv).create();
         settingsDialog.setView(sv, 0, 0, 0, 0);

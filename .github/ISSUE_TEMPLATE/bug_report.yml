@@ -1,0 +1,44 @@
+name: Bug 反馈
+description: 仅受理本应用自身的功能缺陷与崩溃；不受理新格式适配或破解相关请求
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **提交前请确认**
+        - 仅反馈本应用的功能缺陷或崩溃，并附上可复现步骤；
+        - **不受理**新加密格式适配、解密密钥、绕过鉴权或获取未授权内容的请求；
+        - 请遵守 [免责声明](https://github.com/Tw1nkleDu5t/DustConverter/blob/main/DISCLAIMER.md)。
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 实际发生了什么，期望的结果是什么
+      placeholder: 例如：点击「一键转换」后进度停在 ① 读取源文件
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 授权目录 X
+        2. 选择意图 Y
+        3. 点击一键转换
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 设备与 Android 版本
+      placeholder: 例如：Android 14 / 中文界面 / 0.8.12
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 错误提示或链路信息（可选）
+      description: 可粘贴失败条目中「可解释转换链路」的原文，请勿上传个人音频文件
+    validations:
+      required: false

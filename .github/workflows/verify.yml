@@ -1,0 +1,29 @@
+name: Verify
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  core-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile and run core assertions
+        run: |
+          mkdir -p out/verify
+          S=src/com/stardust/musicconverter
+          javac -encoding UTF-8 -source 8 -target 8 -Xlint:all -d out/verify \
+            $S/NcmCore.java $S/TagWriter.java $S/JsonLite.java \
+            $S/SmartOrganizer.java $S/IntentPresets.java $S/OtherFormats.java \
+            test/VerifyCore.java test/VerifyExtra.java test/VerifyFlacBlocks.java \
+            test/VerifyOther.java test/VerifyTagRobust.java
+          java -cp out/verify com.stardust.musicconverter.VerifyCore test/test.ncm
+          java -cp out/verify com.stardust.musicconverter.VerifyExtra
+          java -cp out/verify com.stardust.musicconverter.VerifyFlacBlocks
+          java -cp out/verify com.stardust.musicconverter.VerifyOther
+          java -cp out/verify com.stardust.musicconverter.VerifyTagRobust

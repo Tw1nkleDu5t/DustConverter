@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>尘转音 · 图标预览（按遮罩缩放）</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px 24px; background: #f4f4f8; color: #23213a; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  p { font-size: 13px; color: #6b6882; margin: 0 0 6px; }
+  .note { font-size: 12px; color: #8a879f; margin: 0 0 26px; }
+  .row { display: flex; gap: 36px; align-items: flex-end; flex-wrap: wrap; }
+  .cell { text-align: center; }
+  .cell span { display: block; font-size: 12px; color: #6b6882; margin-top: 10px; }
+  svg { display: block; }
+  .tag { display: inline-block; font-size: 11px; color: #6355d6; background: #eeecff; border-radius: 10px; padding: 2px 8px; margin-left: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>尘转音 · 启动图标（0.8.12）</h1>
+  <p>深海军蓝底 <code>#242149</code> + 珊瑚粉闭合圆环 <code>#F19E9C</code>（保留）+ 星尘蓝短弧 <code>#9999FF</code> + 星芒黄小点 <code>#FFFF00</code>，中心留白。</p>
+  <p class="note">已按自适应图标遮罩等比缩放（×2/3）：圆环外沿 21.8dp、短弧外沿 25.6dp、小点外沿 31.5dp，全部落在 66dp 安全区内。下方「圆形遮罩」即真机观感。</p>
+  <div class="row">
+    <div class="cell">
+      <svg width="216" height="216" viewBox="0 0 108 108">
+        <defs>
+          <clipPath id="m72"><circle cx="54" cy="54" r="36"/></clipPath>
+          <g id="art">
+            <path fill="none" stroke="#F19E9C" stroke-width="2.933" d="M33.667,54 A20.333,20.333 0 1 1 74.333,54 A20.333,20.333 0 1 1 33.667,54 Z"/>
+            <path fill="none" stroke="#9999FF" stroke-opacity="0.8" stroke-width="1.267" stroke-linecap="round" d="M65.74,31.927 A25,25 0 0 1 69.393,34.3"/>
+            <path fill="none" stroke="#9999FF" stroke-width="1.267" stroke-linecap="round" d="M73.153,37.933 A25,25 0 0 1 76.473,43.04"/>
+            <path fill="none" stroke="#9999FF" stroke-opacity="0.8" stroke-width="1.267" stroke-linecap="round" d="M42.26,76.073 A25,25 0 0 1 38.607,73.7"/>
+            <path fill="none" stroke="#9999FF" stroke-width="1.267" stroke-linecap="round" d="M34.847,70.067 A25,25 0 0 1 31.527,64.96"/>
+            <path fill="#FFFF00" d="M73.667,32 A1.4,1.4 0 1 0 76.467,32 A1.4,1.4 0 1 0 73.667,32 Z"/>
+          </g>
+        </defs>
+        <g clip-path="url(#m72)">
+          <rect width="108" height="108" fill="#242149"/>
+          <use href="#art"/>
+        </g>
+      </svg>
+      <span>圆形遮罩 · 真机观感<span class="tag">72dp</span></span>
+    </div>
+    <div class="cell">
+      <svg width="192" height="192" viewBox="0 0 108 108">
+        <defs><clipPath id="msq"><rect x="18" y="18" width="72" height="72" rx="20"/></clipPath></defs>
+        <g clip-path="url(#msq)">
+          <rect width="108" height="108" fill="#242149"/>
+          <use href="#art"/>
+        </g>
+      </svg>
+      <span>圆角方遮罩</span>
+    </div>
+    <div class="cell">
+      <svg width="128" height="128" viewBox="0 0 108 108">
+        <g clip-path="url(#m72)">
+          <rect width="108" height="108" fill="#242149"/>
+          <use href="#art"/>
+        </g>
+      </svg>
+      <span>实际尺寸</span>
+    </div>
+    <div class="cell">
+      <svg width="64" height="64" viewBox="0 0 108 108">
+        <g clip-path="url(#m72)">
+          <rect width="108" height="108" fill="#242149"/>
+          <use href="#art"/>
+        </g>
+      </svg>
+      <span>桌面小尺寸</span>
+    </div>
+    <div class="cell">
+      <svg width="192" height="192" viewBox="0 0 108 108">
+        <rect width="108" height="108" fill="#242149"/>
+        <use href="#art"/>
+        <circle cx="54" cy="54" r="33" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="0.6" stroke-dasharray="2 2"/>
+      </svg>
+      <span>完整 108 画布（虚线 = 66dp 安全区）</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

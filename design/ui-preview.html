@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>尘转音 · 界面排版预览（0.8.12）</title>
+<style>
+  :root{
+    --bg:#F5F5FD; --ink:#1A1A38; --muted:#6E6C96; --brand:#6355D6; --brandDark:#2A2654;
+    --card:#FFFFFF; --border:#E2E1F4; --soft:#EEECFF; --chip:#DAD8F0;
+    --hsub:#C5C2E8; --hbadge:#3A366E; --haccent:#FFE45E; --green:#12A67A; --amber:#D98218;
+  }
+  .night{
+    --bg:#121226; --ink:#ECEBFF; --muted:#A9A6D4; --brand:#9999FF; --brandDark:#1B1838;
+    --card:#1D1D3A; --border:#34325C; --soft:#2D2A5A; --chip:#3B3966;
+    --hsub:#B9B5E8; --hbadge:#2B2854; --haccent:#FFE45E; --green:#5EE0A8; --amber:#FFC857;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:#ECECF3; font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif; padding:32px 20px; color:#23213a;}
+  h1{font-size:20px; text-align:center; margin-bottom:4px;}
+  .lead{font-size:13px; color:#6b6882; text-align:center; margin-bottom:26px;}
+  .grid{display:flex; flex-wrap:wrap; gap:26px; justify-content:center; max-width:1320px; margin:0 auto;}
+  .col{display:flex; flex-direction:column; gap:8px; align-items:center;}
+  .cap{font-size:12px; color:#6b6882;}
+  .phone{width:320px; height:660px; border-radius:26px; overflow:hidden; background:var(--bg);
+         box-shadow:0 8px 30px rgba(30,25,70,.18); display:flex; flex-direction:column; position:relative;}
+  .scroll{flex:1; overflow:hidden;}
+  /* header */
+  .hd{background:var(--brandDark); padding:15px 16px 15px 18px;}
+  .hd .top{display:flex; align-items:center;}
+  .hd .title{font-size:20px; font-weight:700; color:#fff; flex:1;}
+  .icobtn{width:34px; height:34px; display:flex; align-items:center; justify-content:center; color:var(--hsub);}
+  .icobtn svg{width:21px; height:21px;}
+  .hd .sub{font-size:11.5px; color:var(--hsub); margin:3px 0 9px;}
+  .badge{display:inline-block; font-size:10.5px; color:var(--haccent); background:var(--hbadge);
+         padding:5px 11px; border-radius:12px;}
+  /* generic */
+  .pad{padding:0 16px;}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:14px;}
+  .dirsum{margin:10px 16px 2px; padding:11px 14px; display:flex; align-items:center;}
+  .dirsum b{font-size:13px; color:var(--ink); flex:1;}
+  .dirsum span{font-size:11px; color:var(--brand);}
+  .seclab{padding:12px 16px 2px;}
+  .seclab b{font-size:13.5px; color:var(--ink); display:block;}
+  .seclab span{font-size:10.5px; color:var(--muted);}
+  .presets{display:flex; gap:9px; padding:6px 16px; overflow:hidden;}
+  .preset{width:150px; flex:0 0 150px; height:82px; border-radius:14px; padding:9px 11px;
+          background:var(--card); border:1px solid var(--border);}
+  .preset.on{background:var(--soft); border:2px solid var(--brand);}
+  .preset .bg{font-size:9.5px; color:var(--muted);}
+  .preset.on .bg{color:var(--brand);}
+  .preset .tt{font-size:13px; font-weight:700; color:var(--ink); margin:2px 0;}
+  .preset .st{font-size:9.5px; color:var(--muted); line-height:1.3;}
+  .headrow{display:flex; align-items:center; padding:15px 16px 6px;}
+  .headrow b{font-size:15px; color:var(--ink); flex:1;}
+  .chip{font-size:11.5px; color:var(--brand); background:var(--soft); border:1px solid var(--chip);
+        padding:5px 11px; border-radius:12px; margin-left:7px; white-space:nowrap;}
+  .filters{display:flex; gap:8px; padding:2px 16px 6px;}
+  .fchip{font-size:11.5px; padding:5px 12px; border-radius:14px; background:var(--card);
+         border:1px solid var(--chip); color:var(--muted);}
+  .fchip.on{background:var(--brand); color:#fff; border-color:var(--brand);}
+  .track{margin:0 16px 7px; padding:9px 10px; display:flex; gap:10px; align-items:center;}
+  .cover{width:44px; height:44px; border-radius:10px; background:var(--soft); flex:0 0 44px;
+         display:flex; align-items:center; justify-content:center; color:var(--brand); font-size:18px;}
+  .tmeta{flex:1; min-width:0;}
+  .tmeta .t{font-size:13px; font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .tmeta .s{font-size:10.5px; color:var(--muted); margin:1px 0 4px;}
+  .pills{display:flex; gap:5px; flex-wrap:wrap;}
+  .pill{font-size:9px; padding:2px 6px; border-radius:6px;}
+  .pill.g{color:var(--green); background:rgba(18,166,122,.12);}
+  .pill.b{color:var(--brand); background:rgba(99,85,214,.12);}
+  .pill.m{color:var(--muted); background:rgba(110,108,150,.12);}
+  .cbx{width:18px; height:18px; border-radius:4px; border:2px solid var(--brand); flex:0 0 18px;}
+  .cbx.on{background:var(--brand);}
+  .path{font-size:10px; color:var(--brand); padding:0 16px 8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  /* bottom bar */
+  .bottom{background:var(--card); padding:11px 16px 14px; border-top:1px solid var(--border);}
+  .bottom .ps{font-size:11px; color:var(--muted); margin-bottom:8px;}
+  .go{height:48px; border-radius:14px; background:var(--brand); color:#fff; font-size:15px;
+      display:flex; align-items:center; justify-content:center; font-weight:600;}
+  /* settings */
+  .shead{background:var(--brandDark); padding:13px 14px 13px 16px; display:flex; align-items:center;}
+  .shead svg{width:21px; height:21px; color:#fff;}
+  .shead b{font-size:18px; color:#fff; flex:1; margin-left:10px;}
+  .shead .done{font-size:12.5px; color:var(--hsub); padding:6px 10px;}
+  .sbody{padding:14px 16px;}
+  .scard{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:12px 14px; margin-bottom:12px;}
+  .scard .st{font-size:14px; font-weight:700; color:var(--ink);}
+  .scard .ss{font-size:10.5px; color:var(--muted); margin:2px 0 9px;}
+  .srow{display:flex; align-items:center; padding:7px 0;}
+  .srow .tx{flex:1;}
+  .srow .tx b{font-size:13px; color:var(--ink); display:block; font-weight:500;}
+  .srow .tx span{font-size:10.5px; color:var(--muted);}
+  .sw{width:34px; height:20px; border-radius:10px; background:var(--brand); position:relative; flex:0 0 34px;}
+  .sw::after{content:""; width:16px; height:16px; border-radius:50%; background:#fff; position:absolute; top:2px; right:2px;}
+  .sw.off{background:var(--chip);}
+  .sw.off::after{right:auto; left:2px;}
+  .sbtn{margin-top:7px; padding:10px 12px; border-radius:12px; background:var(--soft);
+        border:1px solid var(--chip); color:var(--brand); font-size:12.5px;}
+  .sact{padding:8px 4px; font-size:12.5px; color:var(--amber);}
+  .divider{height:1px; background:var(--border); margin:4px 0;}
+</style>
+</head>
+<body>
+<h1>尘转音 · 主页与设置排版（0.8.12）</h1>
+<p class="lead">主页统一 16dp 边距、收紧顶栏、意图卡与按钮比例协调；设置页改为与主页一致的卡片式语言，日夜同套配色。</p>
+<div class="grid">
+
+  <!-- DAY HOME -->
+  <div class="col"><div class="phone">
+    <div class="scroll">
+      <div class="hd">
+        <div class="top"><div class="title">尘转音</div>
+          <div class="icobtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4" fill="currentColor" stroke="none"/><path d="M12 1.8v1.8M12 20.4v1.8M1.8 12h1.8M20.4 12h1.8M4.8 4.8l1.3 1.3M17.9 17.9l1.3 1.3M4.8 19.2l1.3-1.3M17.9 6.1l1.3-1.3"/></svg></div>
+          <div class="icobtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.03-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg></div>
+        </div>
+        <div class="sub">0.8.12 测试版 · 把加密音乐，安静地还给音乐库</div>
+        <span class="badge">●&nbsp; 100% 离线 · 记忆已转换 · 进度可见 · 可试听</span>
+      </div>
+      <div class="dirsum card"><b>2 个记忆目录 · 内部存储, SD 卡</b><span>路径设置 ›</span></div>
+      <div class="seclab"><b>你想怎么整理？</b><span>选一个意图，剩下的交给尘转音</span></div>
+      <div class="presets">
+        <div class="preset on"><div class="bg">推荐</div><div class="tt">音乐库归档</div><div class="st">按歌手 / 专辑归类，规范命名</div></div>
+        <div class="preset"><div class="bg">简洁</div><div class="tt">原地还原</div><div class="st">留在原目录，仅解封</div></div>
+        <div class="preset"><div class="bg">自定义</div><div class="tt">单曲精选</div><div class="st">平铺到一个文件夹</div></div>
+      </div>
+      <div class="headrow"><b>发现的音乐 (3)</b><span class="chip">重新扫描</span><span class="chip">+ 选文件</span></div>
+      <div class="filters"><span class="fchip on">全部 3</span><span class="fchip">待转换 2</span><span class="fchip">已转换 1</span></div>
+      <div class="track card"><div class="cover">♪</div><div class="tmeta"><div class="t">贝贝</div><div class="s">李荣浩 · 耳朵</div><div class="pills"><span class="pill g">FLAC 无损</span><span class="pill m">04:12</span><span class="pill m">待转换</span></div></div><div class="cbx on"></div></div>
+      <div class="path">→ 音乐库 / 李荣浩 / 耳朵 / 李荣浩 - 贝贝.flac</div>
+      <div class="track card"><div class="cover">♪</div><div class="tmeta"><div class="t">夜空中最亮的星</div><div class="s">逃跑计划 · 世界</div><div class="pills"><span class="pill b">MP3 320k</span><span class="pill m">04:12</span><span class="pill m">待转换</span></div></div><div class="cbx on"></div></div>
+      <div class="track card"><div class="cover">♪</div><div class="tmeta"><div class="t">起风了</div><div class="s">买辣椒也用券 · 起风了</div><div class="pills"><span class="pill g">FLAC 无损</span><span class="pill g">已转换</span></div></div><div class="cbx"></div></div>
+    </div>
+    <div class="bottom"><div class="ps">已选 2 首 · 音乐库归档 · 保留源文件 · 写入标签封面</div><div class="go">一键转换</div></div>
+  </div><div class="cap">主页 · 日间</div></div>
+
+  <!-- DAY SETTINGS -->
+  <div class="col"><div class="phone">
+    <div class="shead"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.03-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg><b>设置</b><span class="done">完成</span></div>
+    <div class="scroll"><div class="sbody">
+      <div class="scard"><div class="st">路径与存储</div><div class="ss">记忆目录、输出位置与扫描方式都在这里管理</div>
+        <div class="srow"><div class="tx"><b>内部存储 · Music</b><span>已记忆 · 扫描目录</span></div><div class="sw"></div></div>
+        <div class="divider"></div>
+        <div class="srow"><div class="tx"><b>SD 卡 · 音乐</b><span>已记忆 · 扫描目录</span></div><div class="sw"></div></div>
+        <div class="sbtn">统一输出目录（默认每首留在原目录）</div>
+        <div class="srow"><div class="tx"><b>发现新文件自动转换</b><span>打开 App 自动扫描并转换新曲目</span></div><div class="sw off"></div></div>
+        <div class="srow"><div class="tx"><b>深度嗅探改名文件</b><span>按文件头识别被改扩展名的 NCM</span></div><div class="sw off"></div></div>
+      </div>
+      <div class="scard"><div class="st">转换与命名</div><div class="ss">还原后的文件长什么样、放在哪里</div>
+        <div class="srow"><div class="tx"><b>保留源文件（推荐）</b><span>只在确认写入成功后才允许清理</span></div><div class="sw"></div></div>
+        <div class="srow"><div class="tx"><b>智能命名与归档</b><span>清洗非法字符、按歌手/专辑归类</span></div><div class="sw"></div></div>
+        <div class="srow"><div class="tx"><b>写入标签与封面</b><span>ID3v2.3 / Vorbis Comment 与内嵌封面</span></div><div class="sw"></div></div>
+        <div class="sbtn">选择命名模板</div>
+      </div>
+      <div class="scard"><div class="st">记录与外观</div><div class="ss">已转换记忆、主题与辅助播报</div>
+        <div class="srow"><div class="tx"><b>外观主题</b><span>日间模式</span></div><span class="chip">更换</span></div>
+        <div class="srow"><div class="tx"><b>完成时语音播报</b><span>无障碍辅助，可选</span></div><div class="sw off"></div></div>
+        <div class="sbtn">已转换记录保留：90 天</div>
+        <div class="sact">立即清理过期记录（0 条）</div>
+        <div class="sact">清除已转换记忆（1 首）</div>
+      </div>
+    </div></div>
+  </div><div class="cap">设置 · 日间（卡片式，与主页统一）</div></div>
+
+  <!-- NIGHT HOME -->
+  <div class="col"><div class="phone night">
+    <div class="scroll">
+      <div class="hd">
+        <div class="top"><div class="title">尘转音</div>
+          <div class="icobtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>
+          <div class="icobtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.03-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg></div>
+        </div>
+        <div class="sub">0.8.12 测试版 · 把加密音乐，安静地还给音乐库</div>
+        <span class="badge">●&nbsp; 100% 离线 · 记忆已转换 · 进度可见 · 可试听</span>
+      </div>
+      <div class="dirsum card"><b>2 个记忆目录 · 内部存储, SD 卡</b><span>路径设置 ›</span></div>
+      <div class="seclab"><b>你想怎么整理？</b><span>选一个意图，剩下的交给尘转音</span></div>
+      <div class="presets">
+        <div class="preset on"><div class="bg">推荐</div><div class="tt">音乐库归档</div><div class="st">按歌手 / 专辑归类，规范命名</div></div>
+        <div class="preset"><div class="bg">简洁</div><div class="tt">原地还原</div><div class="st">留在原目录，仅解封</div></div>
+        <div class="preset"><div class="bg">自定义</div><div class="tt">单曲精选</div><div class="st">平铺到一个文件夹</div></div>
+      </div>
+      <div class="headrow"><b>发现的音乐 (3)</b><span class="chip">重新扫描</span><span class="chip">+ 选文件</span></div>
+      <div class="filters"><span class="fchip on">全部 3</span><span class="fchip">待转换 2</span><span class="fchip">已转换 1</span></div>
+      <div class="track card"><div class="cover">♪</div><div class="tmeta"><div class="t">贝贝</div><div class="s">李荣浩 · 耳朵</div><div class="pills"><span class="pill g">FLAC 无损</span><span class="pill m">04:12</span><span class="pill m">待转换</span></div></div><div class="cbx on"></div></div>
+      <div class="path">→ 音乐库 / 李荣浩 / 耳朵 / 李荣浩 - 贝贝.flac</div>
+      <div class="track card"><div class="cover">♪</div><div class="tmeta"><div class="t">夜空中最亮的星</div><div class="s">逃跑计划 · 世界</div><div class="pills"><span class="pill b">MP3 320k</span><span class="pill m">04:12</span><span class="pill m">待转换</span></div></div><div class="cbx on"></div></div>
+      <div class="track card"><div class="cover">♪</div><div class="tmeta"><div class="t">起风了</div><div class="s">买辣椒也用券 · 起风了</div><div class="pills"><span class="pill g">FLAC 无损</span><span class="pill g">已转换</span></div></div><div class="cbx"></div></div>
+    </div>
+    <div class="bottom"><div class="ps">已选 2 首 · 音乐库归档 · 保留源文件 · 写入标签封面</div><div class="go">一键转换</div></div>
+  </div><div class="cap">主页 · 夜间</div></div>
+
+  <!-- NIGHT SETTINGS -->
+  <div class="col"><div class="phone night">
+    <div class="shead"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.03-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg><b>设置</b><span class="done">完成</span></div>
+    <div class="scroll"><div class="sbody">
+      <div class="scard"><div class="st">路径与存储</div><div class="ss">记忆目录、输出位置与扫描方式都在这里管理</div>
+        <div class="srow"><div class="tx"><b>内部存储 · Music</b><span>已记忆 · 扫描目录</span></div><div class="sw"></div></div>
+        <div class="divider"></div>
+        <div class="srow"><div class="tx"><b>SD 卡 · 音乐</b><span>已记忆 · 扫描目录</span></div><div class="sw"></div></div>
+        <div class="sbtn">统一输出目录（默认每首留在原目录）</div>
+        <div class="srow"><div class="tx"><b>发现新文件自动转换</b><span>打开 App 自动扫描并转换新曲目</span></div><div class="sw off"></div></div>
+        <div class="srow"><div class="tx"><b>深度嗅探改名文件</b><span>按文件头识别被改扩展名的 NCM</span></div><div class="sw off"></div></div>
+      </div>
+      <div class="scard"><div class="st">转换与命名</div><div class="ss">还原后的文件长什么样、放在哪里</div>
+        <div class="srow"><div class="tx"><b>保留源文件（推荐）</b><span>只在确认写入成功后才允许清理</span></div><div class="sw"></div></div>
+        <div class="srow"><div class="tx"><b>智能命名与归档</b><span>清洗非法字符、按歌手/专辑归类</span></div><div class="sw"></div></div>
+        <div class="srow"><div class="tx"><b>写入标签与封面</b><span>ID3v2.3 / Vorbis Comment 与内嵌封面</span></div><div class="sw"></div></div>
+        <div class="sbtn">选择命名模板</div>
+      </div>
+      <div class="scard"><div class="st">记录与外观</div><div class="ss">已转换记忆、主题与辅助播报</div>
+        <div class="srow"><div class="tx"><b>外观主题</b><span>夜间模式</span></div><span class="chip">更换</span></div>
+        <div class="srow"><div class="tx"><b>完成时语音播报</b><span>无障碍辅助，可选</span></div><div class="sw off"></div></div>
+        <div class="sbtn">已转换记录保留：90 天</div>
+        <div class="sact">立即清理过期记录（0 条）</div>
+        <div class="sact">清除已转换记忆（1 首）</div>
+      </div>
+    </div></div>
+  </div><div class="cap">设置 · 夜间</div></div>
+
+</div>
+</body>
+</html>

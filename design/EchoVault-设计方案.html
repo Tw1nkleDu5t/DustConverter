@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>尘转音 · AI 时代人性化 NCM 转换工具设计方案</title>
+<style>
+:root{
+  --bg:#f5f5fd; --card:#ffffff; --ink:#1a1a38; --muted:#6e6c96; --line:#e2e1f4;
+  --brand:#6355d6; --brand-dark:#2a2654; --green:#12a67a; --amber:#d98218; --red:#dc4c4c;
+  --soft:#eeecff; --mint:#ffe45e; --star:#9999ff; --shadow:0 10px 30px rgba(42,38,84,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 80px}
+.hero{background:linear-gradient(135deg,#2a2654 0%,#43409a 55%,#7474d3 100%);color:#fff;padding:54px 0 46px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(153,153,255,.45),transparent 68%)}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--mint);background:rgba(255,228,94,.12);border:1px solid rgba(255,228,94,.34);padding:4px 12px;border-radius:20px;margin-bottom:16px}
+h1{margin:0;font-size:40px;letter-spacing:-.02em;font-weight:800}
+.hero p{margin:12px 0 24px;color:#c5c2e8;font-size:16px;max-width:680px}
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 16px;backdrop-filter:blur(6px)}
+.stat b{display:block;font-size:18px;color:#fff}
+.stat span{font-size:11px;color:#b9b5e8}
+section{margin-top:48px}
+h2{font-size:24px;margin:0 0 6px;letter-spacing:-.01em}
+h2 .num{color:var(--brand);font-variant-numeric:tabular-nums;margin-right:10px}
+.lead{color:var(--muted);margin:0 0 22px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+h3{font-size:16px;margin:0 0 8px}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px;background:#efedff;color:#4a3fb0;padding:2px 6px;border-radius:5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px;background:#fafbfe}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.tg-g{background:#e3f8f0;color:var(--green)} .tg-b{background:var(--soft);color:var(--brand)}
+.tg-a{background:#fdf3e3;color:var(--amber)} .tg-r{background:#fdecec;color:var(--red)}
+.flow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.step{flex:1;min-width:170px;background:#fafbfe;border:1px solid var(--line);border-radius:12px;padding:14px}
+.step .k{font-size:11px;color:var(--brand);font-weight:700;letter-spacing:.05em}
+.step .t{font-weight:700;font-size:14px;margin:4px 0}
+.step .d{font-size:12px;color:var(--muted)}
+.arrow{align-self:center;color:#b7c3dc;font-weight:700}
+.binary{width:100%;height:auto;display:block}
+.note{font-size:12.5px;color:var(--muted);margin-top:12px}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.prototype{display:grid;grid-template-columns:330px 1fr;gap:28px;align-items:start}
+.phone{width:316px;margin:0 auto;background:#2a2654;border-radius:36px;padding:10px;box-shadow:0 24px 60px rgba(42,38,84,.28)}
+.screen{background:#f5f5fd;border-radius:28px;overflow:hidden;min-height:620px}
+.statusbar{background:#2a2654;color:#dbe6ff;font-size:10px;padding:8px 18px 2px;display:flex;justify-content:space-between}
+.apphead{background:#2a2654;color:#fff;padding:12px 18px 16px}
+.apphead .brand{font-size:19px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.apphead .set{font-size:10px;color:#c5c2e8;background:rgba(255,255,255,.1);padding:3px 8px;border-radius:6px}
+.apphead .sub{font-size:10.5px;color:#c5c2e8;margin-top:2px}
+.apphead .offline{font-size:9.5px;color:#ffe45e;background:#3a366e;padding:4px 9px;border-radius:12px;display:inline-block;margin-top:8px}
+.pathbar{margin:10px 14px 0;padding:9px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--ink)}
+.pathbar span{color:var(--brand);font-size:9.5px}
+.sec{padding:12px 14px 0}
+.sec-t{font-size:13px;font-weight:800;margin-bottom:2px}
+.sec-s{font-size:10px;color:var(--muted)}
+.presets{display:flex;gap:8px;overflow:hidden;padding:8px 14px 4px}
+.preset{min-width:126px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 9px}
+.preset.on{border-color:var(--brand);background:#eeecff}
+.preset .b{font-size:8.5px;color:var(--brand);font-weight:700}
+.preset .t{font-size:11.5px;font-weight:800;margin:2px 0}
+.preset .s{font-size:8.5px;color:var(--muted);line-height:1.35}
+.trackhead{display:flex;justify-content:space-between;align-items:center;padding:10px 14px 4px}
+.trackhead b{font-size:12px}
+.trackhead .mini{font-size:9px;color:var(--brand);background:#fff;border:1px solid var(--line);padding:3px 7px;border-radius:6px}
+.track{background:#fff;border:1px solid #e6ebf4;border-radius:10px;margin:0 14px 7px;padding:8px;display:flex;gap:9px;align-items:center}
+.cov{width:40px;height:40px;border-radius:7px;background:linear-gradient(135deg,#3b62f6,#8ef0c9);flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px}
+.cov.alt{background:linear-gradient(135deg,#7b5cf6,#f4a394)}
+.tmeta{flex:1;min-width:0}
+.tmeta .t{font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmeta .a{font-size:9px;color:var(--muted)}
+.chips{margin-top:3px;display:flex;gap:4px}
+.chip{font-size:8px;padding:1px 5px;border-radius:4px;background:#eaf0ff;color:var(--brand)}
+.chip.g{background:#e3f8f0;color:var(--green)}
+.chip.m{background:#f0f3f9;color:var(--muted)}
+.path{font-size:8.5px;color:var(--brand);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ck{width:13px;height:13px;border:1.5px solid var(--brand);border-radius:3px;flex:none;background:#eaf0ff;position:relative}
+.ck:after{content:"✓";position:absolute;left:2px;top:-3px;color:var(--brand);font-size:11px;font-weight:900}
+.bottom{background:#fff;border-top:1px solid var(--line);padding:10px 14px 14px}
+.bottom .sum{font-size:9px;color:var(--muted);margin-bottom:7px}
+.bottom .go{background:var(--brand);color:#fff;text-align:center;font-size:12px;font-weight:800;padding:11px;border-radius:10px}
+.feature{padding:18px 0;border-bottom:1px solid var(--line)}
+.feature:last-child{border-bottom:0}
+.feature .icon{width:34px;height:34px;border-radius:9px;background:var(--soft);color:var(--brand);display:inline-flex;align-items:center;justify-content:center;font-weight:800;margin-right:10px;vertical-align:middle}
+.feature h4{margin:0 0 4px;font-size:14px;display:inline-block;vertical-align:middle}
+.feature p{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+.arch{width:100%;height:auto;display:block}
+.footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px;color:var(--muted);font-size:12.5px}
+@media(max-width:860px){.grid2,.grid3,.prototype{grid-template-columns:1fr}h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">0.8.12 测试版 · 100% OFFLINE · 路径与存储集中管理</div>
+    <h1>尘转音</h1>
+    <p>基于 ncmdump 的 NCM 容器还原原理，重新设计的一款「意图驱动、本地智能、全程离线、可解释」的 Android 音乐整理工具。把命令行里的参数，变成一句人话，让被封存的音符归回原位。</p>
+    <div class="stats">
+      <div class="stat"><b>73 KB</b><span>纯 Java 原生 APK</span></div>
+      <div class="stat"><b>0 项</b><span>Android 权限（无网络）</span></div>
+      <div class="stat"><b>5 步</b><span>可解释还原链路</span></div>
+      <div class="stat"><b>API 26–35</b><span>Android 8.0 至 15</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<section>
+  <h2><span class="num">01</span>从 ncmdump 读懂 NCM 到底做了什么</h2>
+  <p class="lead">参考 <code>ncmdump-main</code>（C++20 / TagLib）的 <code>reader.cpp</code>、<code>cipher.cpp</code>、<code>converter.cpp</code>、<code>metadata.cpp</code>，并对照 <code>unlockmusic-master</code> 的 <code>ncm.ts</code> / <code>utils.ts</code> 补齐兼容细节。NCM 并非真正「转码」，而是<strong>容器解封 + 流还原 + 标签重建</strong>：音频本身仍是原始 FLAC 或 MP3，只是被 256 字节循环掩码逐字节异或。</p>
+  <div class="card">
+    <svg class="binary" viewBox="0 0 1000 160" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#3b62f6"/><stop offset="1" stop-color="#6d8aff"/></linearGradient>
+      </defs>
+      <text x="0" y="22" font-size="13" font-weight="700" fill="#16213b">NCM 文件二进制布局（小端序）</text>
+      <g font-size="11" text-anchor="middle">
+        <rect x="0" y="38" width="100" height="54" rx="8" fill="url(#g1)"/>
+        <text x="50" y="62" fill="#fff" font-weight="700">CTENFDAM</text><text x="50" y="79" fill="#dbe6ff">8B 魔数</text>
+        <rect x="106" y="38" width="42" height="54" rx="8" fill="#e6ebf4"/>
+        <text x="127" y="68" fill="#6b7894">2B</text>
+        <rect x="154" y="38" width="176" height="54" rx="8" fill="#dfe8ff"/>
+        <text x="242" y="60" fill="#25428f" font-weight="700">coreKeyLen + 密文</text><text x="242" y="78" fill="#546da8">XOR 0x64 → AES</text>
+        <rect x="336" y="38" width="196" height="54" rx="8" fill="#e3f8f0"/>
+        <text x="434" y="60" fill="#0f7d5d" font-weight="700">metaLen + 密文</text><text x="434" y="78" fill="#2c9c78">XOR 0x63 → B64 → AES</text>
+        <rect x="538" y="38" width="42" height="54" rx="8" fill="#e6ebf4"/>
+        <text x="559" y="68" fill="#6b7894">5B</text>
+        <rect x="586" y="38" width="186" height="54" rx="8" fill="#fdf3e3"/>
+        <text x="679" y="60" fill="#a65d0c" font-weight="700">封面帧长 + 封面</text><text x="679" y="78" fill="#c4812b">JPEG / PNG</text>
+        <rect x="778" y="38" width="222" height="54" rx="8" fill="#152238"/>
+        <text x="889" y="60" fill="#fff" font-weight="700">加密音频流</text><text x="889" y="78" fill="#9fb5e0">逐字节 XOR 256B 掩码</text>
+      </g>
+      <text x="0" y="124" font-size="11.5" fill="#6b7894">还原后音频头魔数判定：<tspan font-weight="700" fill="#12a67a">fLaC</tspan> → FLAC 无损　|　<tspan font-weight="700" fill="#3b62f6">ID3 / 0xFF 0xEx</tspan> → MP3</text>
+      <text x="0" y="146" font-size="11.5" fill="#6b7894">音频掩码每 256 字节循环一次；标签与封面需另行写回 ID3v2.3 或 FLAC Vorbis Comment / PICTURE 块。</text>
+    </svg>
+    <div class="flow">
+      <div class="step"><div class="k">STEP 1</div><div class="t">密钥解封</div><div class="d">coreKey 异或 <code>0x64</code> → AES-128-ECB（<code>hzHRAmso5kInbaxW</code>）→ 校验 <code>neteasecloudmusic</code> → 构造 256 字节置换掩码</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="k">STEP 2</div><div class="t">元数据与封面</div><div class="d">异或 <code>0x63</code> → 跳过 22 字节头 → Base64 → AES-128-ECB（<code>#14ljk_!\]&amp;0U&lt;'(</code>）→ 按 <code>music:</code> / <code>dj:</code> 解析 JSON；读取封面帧</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="k">STEP 3</div><div class="t">音频流还原</div><div class="d">以音频区起点为 0 偏移，逐块 <code>data[i] ^= mask[(offset+i) % 256]</code>，零转码、零音质损失</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="k">STEP 4</div><div class="t">标签封装</div><div class="d">写入 TITLE / ARTIST / ALBUM / DURATION 与 Front Cover 封面（纯 Java 实现，不依赖 TagLib）</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="k">STEP 5</div><div class="t">安全提交</div><div class="d">私有临时文件写入 → 去重比对 → 原子提交到授权目录 → 失败回滚，源文件默认保留</div></div>
+    </div>
+    <div class="note"><strong>参考 unlockmusic 补齐的 NCM 兼容细节：</strong>① 同时支持 <code>music:</code> 单曲与 <code>dj:</code> 电台/播客（取 <code>mainMusic</code>）两种元数据前缀；② 内嵌元数据缺失时，按「歌手 - 歌名.ncm」从文件名本地推断补全；③ 解析 <code>albumPic</code> 封面链接，若文件无内嵌封面则提示「离线模式不联网补全」，坚持零联网承诺。<br>
+    <strong>核心正确性已用官方样本 <code>test/test.ncm</code> 对标验证：</strong>解析结果 <code>贝贝 / 李荣浩 / 耳朵</code>、音频区 <code>155727 B</code>、封面 <code>318181 B</code> 与 C++ 参考实现完全一致；FLAC Vorbis/PICTURE、合成 MP3 ID3v2.3、<code>dj:</code> 前缀与文件名推断均通过字节级校验。</div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>为什么需要为「AI 时代」重新设计</h2>
+  <p class="lead">传统工具解决的是「怎么把文件解出来」，AI 时代的用户关心的是「我不用懂参数，帮我把音乐库收拾好，并且别碰我的隐私」。</p>
+  <div class="card" style="padding:8px 24px 16px">
+    <table>
+      <thead><tr><th style="width:20%">维度</th><th style="width:38%">传统 ncmdump（CLI / GUI）</th><th>尘转音</th></tr></thead>
+      <tbody>
+        <tr><td><b>入口</b></td><td>手动选文件、选输出目录、记 <code>-d -r -o -m</code> 参数</td><td><span class="tag tg-b">意图卡片</span>「整理进音乐库」「原地还原」「按歌手归档」，一句话映射为可执行计划</td></tr>
+        <tr><td><b>发现</b></td><td>一次一次点「添加文件」</td><td><span class="tag tg-g">自动发现</span>授权目录后递归扫描，缩略图 + 品质徽章直接预览</td></tr>
+        <tr><td><b>整理</b></td><td>沿用原文件名，中文/特殊字符与重名需自己处理</td><td><span class="tag tg-b">本地智能</span>NFKC 规范化、非法字符清洗、歌手/专辑自动归档、内容指纹去重、冲突自动编号</td></tr>
+        <tr><td><b>反馈</b></td><td><code>[Warn]</code> / <code>[Exception]</code> 与英文栈</td><td><span class="tag tg-g">可解释 5 步链路</span>每步耗时与决策理由，错误翻译成人话与修复建议</td></tr>
+        <tr><td><b>隐私</b></td><td>本地运行但无明确承诺；部分 GUI 会联网抓封面</td><td><span class="tag tg-g">零权限零联网</span>APK 不声明 INTERNET，无需账号，不上传文件名/歌单/音频</td></tr>
+        <tr><td><b>安全</b></td><td>覆盖式写入，失败可能留下半截文件</td><td><span class="tag tg-a">事务提交</span>临时文件 + 去重 + 提交后清理，失败不污染目标与源文件</td></tr>
+        <tr><td><b>无障碍</b></td><td>命令行对适老化不友好</td><td>大按钮、内容描述、可选 TTS 语音播报结果、高对比度卡片</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>高保真界面原型</h2>
+  <p class="lead">与已编译 APK 的实际界面布局一致：打开即看到隐私承诺 → 选一个意图 → 看到自动发现的曲目和智能命名预览 → 一键执行。</p>
+  <div class="prototype">
+    <div class="phone"><div class="screen">
+      <div class="statusbar"><span>22:24</span><span>●●● 100%</span></div>
+      <div class="apphead">
+        <div class="brand"><span>尘转音</span><span class="set">设置</span></div>
+        <div class="sub">把加密音乐，安静地还给音乐库</div>
+        <div class="offline">● 100% 离线 · 不联网 · 不需要账号 · 源文件默认保留</div>
+      </div>
+      <div class="pathbar"><b>2 个记忆目录 · 内部存储, SD 卡</b><span>路径设置 ›</span></div>
+      <div class="sec"><div class="sec-t">你想怎么整理？</div><div class="sec-s">选一个意图，剩下的交给尘转音</div></div>
+      <div class="presets">
+        <div class="preset on"><div class="b">推荐</div><div class="t">整理进音乐库</div><div class="s">按歌手 / 专辑自动归档，封面与标签一并写好</div></div>
+        <div class="preset"><div class="b">最保守</div><div class="t">原地还原</div><div class="s">仅在原目录还原音频，不改结构</div></div>
+      </div>
+      <div class="trackhead"><b>发现的音乐 (3)</b><span class="mini">重新扫描　+ 选文件</span></div>
+      <div class="track">
+        <div class="cov">♪</div>
+        <div class="tmeta"><div class="t">贝贝</div><div class="a">李荣浩 · 耳朵</div>
+          <div class="chips"><span class="chip g">FLAC 无损</span><span class="chip m">00:04</span><span class="chip m">含封面</span></div>
+          <div class="path">→ 音乐库 / 李荣浩 / 耳朵 / 李荣浩 - 贝贝.flac</div>
+        </div><div class="ck"></div>
+      </div>
+      <div class="track">
+        <div class="cov alt">♫</div>
+        <div class="tmeta"><div class="t">夜空中最亮的星</div><div class="a">逃跑计划 · 世界</div>
+          <div class="chips"><span class="chip">MP3 320K</span><span class="chip m">04:32</span><span class="chip m">含封面</span></div>
+          <div class="path">→ 音乐库 / 逃跑计划 / 世界 / 逃跑计划 - 夜空中最亮的星.mp3</div>
+        </div><div class="ck"></div>
+      </div>
+      <div class="track">
+        <div class="cov" style="background:linear-gradient(135deg,#12a67a,#8ef0c9)">♬</div>
+        <div class="tmeta"><div class="t">起风了</div><div class="a">买辣椒也用券 · 起风了</div>
+          <div class="chips"><span class="chip g">FLAC 无损</span><span class="chip m">05:12</span></div>
+          <div class="path">→ 音乐库 / 买辣椒也用券 / 起风了 / ...</div>
+        </div><div class="ck"></div>
+      </div>
+      <div class="bottom"><div class="sum">按「整理进音乐库」处理 3 首 · 输出：默认目录 · 保留源文件</div><div class="go">开始转换 (3)</div></div>
+    </div></div>
+    <div>
+      <div class="feature"><span class="icon">意</span><h4>意图优先，而非参数优先</h4><p>用户不必理解「递归目录」「覆盖策略」「标签格式」。四张意图卡把人话翻译成一份<strong>可预览、可修改的执行计划</strong>，执行前就能看到每首歌将生成什么路径。</p></div>
+      <div class="feature"><span class="icon">解</span><h4>可解释的 5 步链路</h4><p>每首歌都可点开查看：密钥解封、元数据解析、音频还原、标签封装、归档入库，各自的状态与耗时。失败时给出「文件密钥区损坏」「没有写入权限」这类可行动提示，而不是异常栈。</p></div>
+      <div class="feature"><span class="icon">隐</span><h4>隐私是第一交互</h4><p>首屏最醒目的不是广告或引导登录，而是「100% 离线」承诺。Manifest 中<strong>没有任何权限声明</strong>，通过 SAF 目录授权按需访问，用户随时可收回。</p></div>
+      <div class="feature"><span class="icon">安</span><h4>事务安全与默认不破坏</h4><p>先解到应用私有缓存并写好标签，再经内容指纹去重后写入目标；源文件默认保留，只有转换确认成功后才按用户显式选择清理。</p></div>
+      <div class="feature"><span class="icon">人</span><h4>适老化与无障碍</h4><p>大触控区域、清晰层级、控件内容描述，以及可关闭的 TTS 完成播报。转换结果同时以通知栏消息呈现。</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>「AI」的诚实边界：本地智能为主，外部模型可选</h2>
+  <p class="lead">不把「AI」当成营销贴纸。当前版本实际落地的是无需联网、可离线复现的本地智能；真正的生成式模型能力留作用户主动开启的可选增强。</p>
+  <div class="grid2">
+    <div class="card"><span class="tag tg-g">默认启用 · 100% 本地</span><h3 style="margin-top:10px">本地智能层</h3>
+      <ul style="font-size:13px;color:var(--muted);padding-left:18px;margin:8px 0 0">
+        <li><b>意图解析</b>：把「整理好」翻译为模式 + 命名 + 归档 + 去重策略</li>
+        <li><b>语义规范化</b>：NFKC 全半角归一、非法字符清洗、冗余「(正版/无损)」去除、feat. 合作艺人保留</li>
+        <li><b>质量分级</b>：按容器魔数与码率标注「FLAC 无损 / MP3 320K」</li>
+        <li><b>内容指纹去重</b>：SHA-256 头指纹识别重复曲目，冲突自动编号</li>
+        <li><b>决策解释</b>：为每首歌生成可读的处理说明</li>
+      </ul>
+    </div>
+    <div class="card"><span class="tag tg-a">架构预留 · 默认关闭</span><h3 style="margin-top:10px">可选生成式 AI 扩展</h3>
+      <ul style="font-size:13px;color:var(--muted);padding-left:18px;margin:8px 0 0">
+        <li>用户自填 OpenAI 兼容端点与密钥，才启用语义级歌单归类、曲风/情绪打标、多语言歌名翻译</li>
+        <li>明确告知仅发送<strong>歌名与歌手等文本元数据</strong>，绝不上传音频或封面</li>
+        <li>APK 本体不声明 INTERNET 权限，可作为独立插件模块按需安装</li>
+        <li>离线状态下所有核心功能完整可用，不形成能力绑架</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">05</span>多平台格式整合：插件式扩展架构</h2>
+  <p class="lead">针对「能否整合其他音乐平台加密格式」：架构上<strong>完全可以</strong>。<code>unlockmusic-master</code> 的 <code>src/decrypt/index.ts</code> 已经给出了成熟范式——按扩展名分发到独立 <code>Decrypt()</code> 模块，共用 <code>DecryptResult</code> 输出契约。本方案把这一思路进一步收束为统一的 <code>FormatAdapter</code> 接口，把「格式解码」与「整理体验」彻底解耦，新增平台只需实现一个适配器。</p>
+  <div class="card">
+    <svg class="arch" viewBox="0 0 1000 250" xmlns="http://www.w3.org/2000/svg" font-size="12">
+      <rect x="0" y="10" width="1000" height="52" rx="10" fill="#eaf0ff" stroke="#c9d7ff"/>
+      <text x="20" y="32" font-weight="800" fill="#16213b">统一人性化体验层（平台无关，一次做好）</text>
+      <text x="20" y="50" fill="#546da8">意图卡片 · 自动发现 · 智能命名归档 · 去重 · 可解释 5 步链路 · 隐私与事务安全</text>
+
+      <rect x="0" y="82" width="1000" height="58" rx="10" fill="#ffffff" stroke="#dfe5f2"/>
+      <text x="20" y="105" font-weight="800" fill="#16213b">FormatAdapter 统一接口</text>
+      <text x="20" y="125" fill="#6b7894" font-size="11">inspect(uri) → Track  ·  decryptTo(uri, output) → 原始 FLAC/MP3  ·  warnings / steps / confidence</text>
+
+      <g text-anchor="middle" font-weight="700">
+        <rect x="0" y="162" width="188" height="68" rx="10" fill="#152238"/>
+        <text x="94" y="188" fill="#8ef0c9">NCM Adapter</text><text x="94" y="209" fill="#b9c9e8" font-size="10.5" font-weight="400">已实现 · 双层 AES + 256B 掩码</text>
+
+        <rect x="204" y="162" width="188" height="68" rx="10" fill="#fafbfe" stroke="#dfe5f2" stroke-dasharray="5 4"/>
+        <text x="298" y="188" fill="#16213b">QMC / MFLAC Adapter</text><text x="298" y="209" fill="#6b7894" font-size="10.5" font-weight="400">待扩展 · 需逐版分析私有协议</text>
+
+        <rect x="408" y="162" width="188" height="68" rx="10" fill="#fafbfe" stroke="#dfe5f2" stroke-dasharray="5 4"/>
+        <text x="502" y="188" fill="#16213b">KGM / KGMA Adapter</text><text x="502" y="209" fill="#6b7894" font-size="10.5" font-weight="400">待扩展 · 需逐版分析私有协议</text>
+
+        <rect x="612" y="162" width="188" height="68" rx="10" fill="#fafbfe" stroke="#dfe5f2" stroke-dasharray="5 4"/>
+        <text x="706" y="188" fill="#16213b">其他平台 Adapter</text><text x="706" y="209" fill="#6b7894" font-size="10.5" font-weight="400">待扩展 · 按格式规范接入</text>
+
+        <rect x="816" y="162" width="184" height="68" rx="10" fill="#e3f8f0" stroke="#b9ebd9"/>
+        <text x="908" y="188" fill="#0f7d5d">TagWriter 公共层</text><text x="908" y="209" fill="#2c9c78" font-size="10.5" font-weight="400">ID3v2.3 / FLAC 标签与封面</text>
+      </g>
+    </svg>
+    <p class="note">现实约束：各家加密容器与密钥派生完全独立，且会随客户端版本变化，需要逐个格式做协议分析与持续兼容维护；合规上仅面向<strong>用户本人已合法下载到本地的文件</strong>做格式还原，不提供绕过会员、付费或版权保护的能力。</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>离线 HiFi 播放器场景升级（v1.1.0）</h2>
+  <p class="lead">面向山灵 M7（Android 10 / 128GB + 2TB MicroSD）验证，但保持通用 Android 8–15 形态，不绑定设备型号。四项需求逐条落地：</p>
+  <div class="grid2">
+    <div class="card"><span class="tag tg-b">① 离线一键转换</span><h3 style="margin-top:10px">覆盖内部存储 + SD 卡</h3><p style="font-size:12.5px;color:var(--muted)">打开 App 自动扫描全部记忆目录并列出加密曲目，点一次「一键转换」全部处理；可选「发现新文件自动转换」免点击。零权限、无网络，targetSdk 对齐 Android 10。</p></div>
+    <div class="card"><span class="tag tg-g">② 路径记忆与多目录</span><h3 style="margin-top:10px">授权一次，长期记忆</h3><p style="font-size:12.5px;color:var(--muted)">可添加并记住多个目录，自动区分「内部存储 / SD 卡」；支持启用/停用、设统一输出目录。系统回收授权时保留路径并提示「重新授权」，无需重新找目录；可选深度嗅探按 <code>CTENFDAM</code> 文件头识别改名文件。</p></div>
+    <div class="card"><span class="tag tg-a">③ 字节级进度</span><h3 style="margin-top:10px">总进度 + 速度 + 剩余时间</h3><p style="font-size:12.5px;color:var(--muted)">解密 5%→82%、归档 86%→100% 分段回报，按曲目音频大小加权汇总总进度；70ms 节流避免 UI 抖动；通知栏常驻同步进度，切到后台也看得见。</p></div>
+    <div class="card"><span class="tag tg-b">④ 转换后播放测试</span><h3 style="margin-top:10px">内置试听 + 系统播放器</h3><p style="font-size:12.5px;color:var(--muted)">报告与每条日志均可直接「▶ 试听」，用 MediaPlayer 播放 SAF 目标文件（播放/暂停/拖动/时长）；在支持 AGLO 的 HiFi 设备上直接走硬件 DAC。也可一键「用本机播放器打开」交给系统音乐 App 入库。</p></div>
+  </div>
+  <div class="note" style="margin-top:16px"><strong>性能与稳定性加固（针对更改路径时闪退）：</strong>全程 64KB 流式分块异或，绝不整首载入内存；扫描/转换全部在后台线程且持有 <code>ApplicationContext</code>，避免 Activity 泄漏；切换或重新授权目录前先校验 <code>isGranted</code>；目标目录重复查询改为一次列表复用；封面缩略图 <code>inSampleSize=6</code> 降采样；注册全局异常拦截，将路径/权限异常转为可读提示而非闪退。</div>
+</section>
+
+<section>
+  <h2><span class="num">07</span>日常体验升级（v1.2.0 · P0）</h2>
+  <p class="lead">围绕「每天打开 → 只处理新增 → 立刻确认音质」的闭环，把重复劳动和等待感降到最低：</p>
+  <div class="grid2">
+    <div class="card"><span class="tag tg-g">① 已转换状态记忆</span><h3 style="margin-top:10px">不再重复转、不再找不到</h3><p style="font-size:12.5px;color:var(--muted)">本地 <code>ConvertedLog</code> 记录「源 URI + 大小」与首 256KB SHA-256 指纹；重开 App 直接显示「已转换 · ▶ 试听」，一键转换只处理新增曲目。文件被重命名/移动后仍能凭内容指纹认出；设置里可清除记忆或勾选某首强制重转。</p></div>
+    <div class="card"><span class="tag tg-b">② 主页信息密度</span><h3 style="margin-top:10px">首屏留给曲目与一键转换</h3><p style="font-size:12.5px;color:var(--muted)">多目录折叠为顶部一行「N 个记忆目录 · 内部存储 / SD 卡 · 管理 ▾」，授权失效时显示橙色提醒；意图卡与曲目行收紧高度，并加入「全部 / 待转换 / 已转换」筛选，5 寸屏可见更多音乐。</p></div>
+    <div class="card"><span class="tag tg-a">③ 快速扫描 + 渐进加载</span><h3 style="margin-top:10px">先出列表，再补封面与标签</h3><p style="font-size:12.5px;color:var(--muted)">阶段 1 仅枚举路径，秒出完整文件名列表并立即恢复已转换标记；阶段 2 后台逐首解密元数据与封面、节流刷新。用 <code>scanGen</code> 代际号取消过期扫描线程，切换目录不再串数据或闪退；自动转换等解析完成后才触发。</p></div>
+    <div class="card"><span class="tag tg-b">④ 空间预检</span><h3 style="margin-top:10px">转换前先算账</h3><p style="font-size:12.5px;color:var(--muted)">汇总本批所需空间（音频大小 ×1.06 + 标签开销），通过 SAF 卷号映射 <code>StatFs</code> 读取目标内部存储 / SD 卡余量；不足 95% 时提前弹窗提示并允许改选存储卡，无法映射时不阻塞。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">08</span>0.8.12 测试版 · 主题、路径与记录治理</h2>
+  <p class="lead">版本号固定为 <strong>0.8.12</strong>；视觉采用 <strong>钴蓝 #9999FF × 星芒黄 #FFFF00</strong> 双色体系，界面与图标统一。所有路径、目录与输出位置集中收进「设置 → 路径与存储」，主页只留一行摘要。</p>
+  <div class="grid2">
+    <div class="card"><span class="tag tg-b">① 夜间模式</span><h3 style="margin-top:10px">一键切换 + 跟随系统</h3><p style="font-size:12.5px;color:var(--muted)">顶栏提供「日间 / 夜间」快捷切换，设置里可选「跟随系统 / 日间 / 夜间」三档并持久化。日间用深钴蓝紫顶栏配星芒黄点缀，夜间用深空蓝紫底 <code>#121226</code> 配 <code>#9999FF</code> 亮蓝文字，状态栏、导航栏、卡片、进度与日志色同步适配；转换进行中切换会延后生效，避免打断进度回调。</p></div>
+    <div class="card"><span class="tag tg-g">② 记录定时过时</span><h3 style="margin-top:10px">保留期限可配置</h3><p style="font-size:12.5px;color:var(--muted)">设置里可选「永不过期 / 7 / 30 / 90 / 180 天」（默认 90 天），每次读取或设置期限时自动清理过期条目，也可点「立即清理过期记录」手动触发。过时只删除<strong>转换记录</strong>，已生成的音频文件不会受影响；过时曲目会重新显示为「待转换」，再次转换时内容去重仍会跳过重复写入。</p></div>
+    <div class="card"><span class="tag tg-a">③ 单条与批量删除</span><h3 style="margin-top:10px">清理范围完全可控</h3><p style="font-size:12.5px;color:var(--muted)">点开任意「已转换」曲目，可「删除这条记录」让它回到待转换；设置里另有「清除已转换记忆」全量清空。按内容指纹识别的改名文件使用原记录键删除，不会残留孤儿条目。</p></div>
+    <div class="card"><span class="tag tg-b">④ 路径设置集中化</span><h3 style="margin-top:10px">主页只留一行摘要</h3><p style="font-size:12.5px;color:var(--muted)">记忆目录的添加、启用/停用、设为输出、重新授权与移除，连同统一输出目录、自动转换、深度嗅探、存储余量，全部集中在「设置 → 路径与存储」；主页顶部只保留「N 个记忆目录 · 路径设置 ›」，授权失效时亮橙色提醒。</p></div>
+    <div class="card"><span class="tag tg-a">⑤ 图标与双色体系</span><h3 style="margin-top:10px">珊瑚粉圆环 + 转动短弧</h3><p style="font-size:12.5px;color:var(--muted)">启动图标以深海军蓝 <code>#242149</code> 为底，中心留白，主体是一道闭合的珊瑚粉 <code>#F19E9C</code> 圆环；环外沿切向点缀两档星尘蓝 <code>#9999FF</code> 短弧线，并配一枚星芒黄 <code>#FFFF00</code> 小点，带出安静的转动感。整组内容按自适应图标遮罩等比缩放（×2/3），圆环外沿 21.8dp、短弧外沿 25.6dp、小点外沿 31.9dp，全部落在 66dp 安全区内，圆形遮罩下不会被裁切。主按钮、选中态、进度条与设计方案页统一采用钴蓝 × 星芒黄色系，日/夜两套对比度均经可读性校验。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">09</span>工程交付与使用</h2>
+  <div class="grid3">
+    <div class="card"><span class="tag tg-b">APK</span><h3 style="margin-top:10px">ChenZhuanYin-0.8.12.apk</h3><p style="font-size:12.5px;color:var(--muted)">「尘转音」0.8.12 测试版（versionCode 6），v2/v3 签名验证通过，零权限，Android 8–15（minSdk 26 / targetSdk 29）。包名 com.stardust.musicconverter，与旧版为不同应用，数据不共享、可并存安装。</p></div>
+    <div class="card"><span class="tag tg-g">核心源码</span><h3 style="margin-top:10px">纯 Java 无依赖</h3><p style="font-size:12.5px;color:var(--muted)"><code>NcmCore</code> / <code>TagWriter</code> / <code>SmartOrganizer</code> / <code>SafFs</code> / <code>DirectoryPrefs</code> / <code>ConvertedLog</code> / <code>StorageCheck</code> / <code>ConvertEngine</code> / <code>AudioPreview</code> / <code>MainActivity</code>，附 <code>build_apk.sh</code> 一键重建。</p></div>
+    <div class="card"><span class="tag tg-a">验证</span><h3 style="margin-top:10px">官方样本对标</h3><p style="font-size:12.5px;color:var(--muted)">以 <code>test/test.ncm</code> 校验元数据、音频长度与封面大小；<code>music:</code> / <code>dj:</code> / 文件名推断与 FLAC/MP3 标签写入全部通过。</p></div>
+  </div>
+</section>
+
+<div class="footer">
+  尘转音 · 设计说明书　|　技术基线：ncmdump-main (C++20) 与 unlockmusic-master (ncm.ts / index.ts) 容器还原原理　|　合规声明：仅用于还原用户本人已合法保存的本地音乐文件，请尊重音乐版权与平台服务条款。
+</div>
+
+</div>
+</body>
+</html>

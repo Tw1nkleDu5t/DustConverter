@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!--
+      Scaled by 2/3 around the canvas centre so every element sits inside the adaptive
+      icon safe zone (66dp circle): ring outer 21.8dp, arcs outer 25.6dp, dot outer 31.9dp.
+      Proportions match the reference: ring ≈ 56% of a 72dp launcher mask radius.
+      Palette: coral pink ring (kept) + Stardust blue #9999FF arcs + Stardust yellow #FFFF00 dot.
+    -->
+
+    <!-- Closed ring (soft coral, kept) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFF19E9C"
+        android:strokeWidth="2.933"
+        android:pathData="M33.667,54 A20.333,20.333 0 1 1 74.333,54 A20.333,20.333 0 1 1 33.667,54 Z" />
+
+    <!-- Short motion curves outside the ring (Stardust blue #9999FF, two tones) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#CC9999FF"
+        android:strokeWidth="1.267"
+        android:strokeLineCap="round"
+        android:pathData="M65.74,31.927 A25,25 0 0 1 69.393,34.3" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF9999FF"
+        android:strokeWidth="1.267"
+        android:strokeLineCap="round"
+        android:pathData="M73.153,37.933 A25,25 0 0 1 76.473,43.04" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#CC9999FF"
+        android:strokeWidth="1.267"
+        android:strokeLineCap="round"
+        android:pathData="M42.26,76.073 A25,25 0 0 1 38.607,73.7" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF9999FF"
+        android:strokeWidth="1.267"
+        android:strokeLineCap="round"
+        android:pathData="M34.847,70.067 A25,25 0 0 1 31.527,64.96" />
+
+    <!-- Stardust dot (Stardust yellow #FFFF00) -->
+    <path
+        android:fillColor="#FFFFFF00"
+        android:pathData="M73.667,32 A1.4,1.4 0 1 0 76.467,32 A1.4,1.4 0 1 0 73.667,32 Z" />
+</vector>

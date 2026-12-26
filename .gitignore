@@ -1,0 +1,20 @@
+# Build outputs
+out/
+*.apk
+*.idsig
+*.dex
+*.class
+*.flat
+*.jar
+
+# Signing keys — never commit. build_apk.sh generates a debug keystore on first build.
+*.jks
+*.keystore
+keystore/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
